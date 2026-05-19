@@ -1,0 +1,16 @@
+name = "chat-ai"
+main = "src/index.js"
+compatibility_date = "2025-05-01"
+
+# Workers AI binding. No requiere crear ningun recurso previo:
+# Cloudflare expone los modelos de su catalogo via env.AI.run().
+[ai]
+binding = "AI"
+
+# Modelo y system prompt (modificables sin redeployar via [vars]).
+[vars]
+MODEL = "@cf/meta/llama-3.1-8b-instruct"
+SYSTEM_PROMPT = "Sos un asistente conciso y util en espanol rioplatense. Respondes de forma clara y directa, sin rodeos. Si no sabes algo, lo decis honestamente."
+
+# El AUTH_TOKEN se setea como secret con:
+#   npx wrangler secret put AUTH_TOKEN
